@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التقديم للوظائف 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #564FD8;
+            --secondary: #00BFA6;
+            --dark: #2A2D43;
+            --light: #F8F9FC;
+            --gray: #8A8DA6;
+            --success: #2ECC71;
+            --danger: #FF6B6B;
+            --warning: #FFA726;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(108, 99, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #F8F9FC 0%, #E6E9F5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+        }
+
+        .main-content {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background-color: #E6E9F0;
+            z-index: 1;
+            border-radius: 2px;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            z-index: 2;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .step {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            width: 25%;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #E6E9F0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-icon {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .step.completed .step-icon {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .step.active .step-text {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .card.selected {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .card.selected::before {
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E6E9F0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #E6E9F0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .radio-option.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .radio-option i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--gray);
+        }
+
+        .radio-option.selected i {
+            color: var(--primary);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #00A38C;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(0, 191, 166, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gray);
+            color: var(--gray);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .summary-container {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .summary-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E6E9F0;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            width: 180px;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+
+        .summary-value {
+            color: var(--gray);
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: none;
+            border-right: 4px solid;
+        }
+
+        .alert-success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border-right-color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(255, 107, 107, 0.1);
+            color: #e74c3c;
+            border-right-color: var(--danger);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .user-details h3 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .user-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-steps {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .step {
+                width: 45%;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <h1>نظام التقديم للوظائف 2025</h1>
+            <p class="subtitle">اختر مؤهلك التعليمي وتقدم للوظيفة المناسبة لك بخطوات بسيطة وسهلة</p>
+        </header>
+
+        <div class="app-container">
+            <div class="sidebar">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3>مرحباً بك!</h3>
+                        <p>ابدأ رحلة التقديم للوظيفة المناسبة</p>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <h3 class="section-title"><i class="fas fa-tasks"></i> تقدم الطلب</h3>
+                    <div class="progress-steps">
+                        <div class="progress-bar" id="progress-bar"></div>
+                        <div class="step active" id="step1">
+                            <div class="step-icon">1</div>
+                            <div class="step-text">اختيار المؤهل</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-icon">2</div>
+                            <div class="step-text">اختيار الوظيفة</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-icon">3</div>
+                            <div class="step-text">المعلومات الشخصية</div>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-icon">4</div>
+                            <div class="step-text">تأكيد الطلب</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success" id="success-alert">
+                    <i class="fas fa-check-circle"></i> تم تقديم طلبك بنجاح! سنتواصل معك قريباً.
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- قسم اختيار المؤهل -->
+                <section class="section active" id="qualification-section">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> اختر مؤهلك التعليمي</h2>
+                    <p style="margin-bottom: 25px; color: var(--gray);">اختر المستوى التعليمي المناسب لك لتظهر الوظائف المتاحة</p>
+                    
+                    <div class="cards-container">
+                        <div class="card" data-qualification="غير متعلم">
+                            <div class="card-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 class="card-title">غير متعلم (أمي)</h3>
+                            <p class="card-desc">الوظائف المتاحة: حرفي / عامل خدمة / موظفين مدرسة</p>
+                        </div>
+                        <div class="card" data-qualification="ابتدائية">
+                            <div class="card-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h3 class="card-title">شهادة ابتدائية</h3>
+                            <p class="card-desc">الوظائف المتاحة: كاتب / بريد / مهني</p>
+                        </div>
+                        <div class="card" data-qualification="اعدادية">
+                            <div class="card-icon">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <h3 class="card-title">إعدادية</h3>
+                            <p class="card-desc">الوظائف المتاحة: إعدادية تمريض / معمل إسمنت / دائرة الزراعة</p>
+                        </div>
+                        <div class="card" data-qualification="بكالوريوس">
+                            <div class="card-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3 class="card-title">بكالوريوس</h3>
+                            <p class="card-desc">الوظائف المتاحة: معهد نفط / معهد تدريس / موظف كهرباء / تقني</p>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <div></div> <!-- عنصر فارغ للمساحة -->
+                        <button class="btn btn-primary" id="next-to-jobs" disabled>
+                            التالي <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- قسم اختيار الوظيفة -->
+                <section class="section" id="jobs-section">
+                    <h2 class="section-title"><i class="fas fa-briefcase"></i> اختر الوظيفة المناسبة</h2>
+                    <p style="margin-bottom: 25px; color: var(--gray);">اختر الوظيفة التي تناسب مؤهلك التعليمي</p>
+                    
+                    <div class="cards-container" id="jobs-container">
+                        <!-- سيتم ملء الوظائف ديناميكياً -->
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" id="back-to-qualification">
+                            <i class="fas fa-arrow-right"></i> رجوع
+                        </button>
+                        <button class="btn btn-primary" id="next-to-form" disabled>
+                            التالي <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- قسم المعلومات الشخصية -->
+                <section class="section" id="form-section">
+                    <h2 class="section-title"><i class="fas fa-user-edit"></i> المعلومات الشخصية</h2>
+                    <p style="margin-bottom: 25px; color: var(--gray);">يرجى ملء المعلومات الشخصية بدقة</p>
+                    
+                    <div class="alert alert-error" id="form-error"></div>
+                    
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="full-name">الاسم الكامل</label>
+                            <input type="text" id="full-name" placeholder="أدخل اسمك الكامل">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="age">العمر</label>
+                            <input type="number" id="age" placeholder="أدخل عمرك">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>الجنس</label>
+                            <div class="radio-group">
+                                <div class="radio-option" data-gender="ذكر">
+                                    <i class="fas fa-male"></i>
+                                    <div>ذكر</div>
+                                </div>
+                                <div class="radio-option" data-gender="أنثى">
+                                    <i class="fas fa-female"></i>
+                                    <div>أنثى</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">رقم الموبايل</label>
+                            <input type="tel" id="phone" placeholder="أدخل رقم الموبايل">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm-password">تأكيد كلمة المرور</label>
+                            <input type="password" id="confirm-password" placeholder="أكد كلمة المرور">
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" id="back-to-jobs">
+                            <i class="fas fa-arrow-right"></i> رجوع
+                        </button>
+                        <button class="btn btn-secondary" id="submit-application">
+                            <i class="fas fa-paper-plane"></i> إرسال الطلب
+                        </button>
+                    </div>
+                </section>
+
+                <!-- قسم تأكيد الطلب -->
+                <section class="section" id="summary-section">
+                    <h2 class="section-title"><i class="fas fa-check-circle"></i> تأكيد طلب التقديم</h2>
+                    <p style="margin-bottom: 25px; color: var(--gray);">يرجى مراجعة المعلومات قبل تأكيد الطلب</p>
+                    
+                    <div class="summary-container" id="application-summary">
+                        <!-- سيتم ملء البيانات ديناميكياً -->
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" id="back-to-form">
+                            <i class="fas fa-arrow-right"></i> رجوع
+                        </button>
+                        <button class="btn btn-primary" id="confirm-application">
+                            <i class="fas fa-check"></i> تأكيد وإرسال الطلب
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            <p>جميع الحقوق محفوظة &copy; 2025 نظام التقديم للوظائف المتطور</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات الوظائف حسب المؤهل
+        const jobsData = {
+            "غير متعلم": ["حرفي", "عامل خدمة", "موظفين مدرسة"],
+            "ابتدائية": ["كاتب", "بريد", "مهني"],
+            "اعدادية": ["إعدادية تمريض", "معمل إسمنت", "دائرة الزراعة"],
+            "بكالوريوس": ["معهد نفط", "معهد تدريس", "موظف كهرباء", "تقني"]
+        };
+
+        // متغيرات التطبيق
+        let currentStep = 1;
+        let selectedQualification = "";
+        let selectedJob = "";
+        let userData = {};
+
+        // عناصر DOM
+        const sections = document.querySelectorAll('.section');
+        const steps = document.querySelectorAll('.step');
+        const progressBar = document.getElementById('progress-bar');
+        const qualificationCards = document.querySelectorAll('.card[data-qualification]');
+        const jobsContainer = document.getElementById('jobs-container');
+        const applicationSummary = document.getElementById('application-summary');
+        const formError = document.getElementById('form-error');
+        const successAlert = document.getElementById('success-alert');
+
+        // أزرار التنقل
+        const nextToJobsBtn = document.getElementById('next-to-jobs');
+        const nextToFormBtn = document.getElementById('next-to-form');
+        const submitApplicationBtn = document.getElementById('submit-application');
+        const confirmApplicationBtn = document.getElementById('confirm-application');
+        
+        const backToQualificationBtn = document.getElementById('back-to-qualification');
+        const backToJobsBtn = document.getElementById('back-to-jobs');
+        const backToFormBtn = document.getElementById('back-to-form');
+
+        // تحديث شريط التقدم
+        function updateProgressBar() {
+            const percentage = ((currentStep - 1) / 3) * 100;
+            progressBar.style.width = `${percentage}%`;
+            
+            steps.forEach((step, index) => {
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+        }
+
+        // تغيير القسم النشط
+        function showSection(sectionNumber) {
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(getSectionId(sectionNumber)).classList.add('active');
+            currentStep = sectionNumber;
+            updateProgressBar();
+        }
+
+        // الحصول على معرف القسم
+        function getSectionId(step) {
+            switch(step) {
+                case 1: return 'qualification-section';
+                case 2: return 'jobs-section';
+                case 3: return 'form-section';
+                case 4: return 'summary-section';
+                default: return 'qualification-section';
+            }
+        }
+
+        // اختيار المؤهل التعليمي
+        qualificationCards.forEach(card => {
+            card.addEventListener('click', () => {
+                qualificationCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedQualification = card.getAttribute('data-qualification');
+                nextToJobsBtn.disabled = false;
+            });
+        });
+
+        // الانتقال إلى قسم الوظائف
+        nextToJobsBtn.addEventListener('click', () => {
+            // ملء الوظائف حسب المؤهل المختار
+            jobsContainer.innerHTML = '';
+            jobsData[selectedQualification].forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'card';
+                jobCard.setAttribute('data-job', job);
+                jobCard.innerHTML = `
+                    <div class="card-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="card-title">${job}</h3>
+                    <p class="card-desc">وظيفة مناسبة لحامل مؤهل ${selectedQualification}</p>
+                `;
+                jobsContainer.appendChild(jobCard);
+                
+                jobCard.addEventListener('click', () => {
+                    document.querySelectorAll('.card[data-job]').forEach(c => c.classList.remove('selected'));
+                    jobCard.classList.add('selected');
+                    selectedJob = job;
+                    nextToFormBtn.disabled = false;
+                });
+            });
+            
+            showSection(2);
+        });
+
+        // الرجوع إلى قسم المؤهل
+        backToQualificationBtn.addEventListener('click', () => {
+            showSection(1);
+        });
+
+        // الانتقال إلى قسم النموذج
+        nextToFormBtn.addEventListener('click', () => {
+            showSection(3);
+        });
+
+        // الرجوع إلى قسم الوظائف
+        backToJobsBtn.addEventListener('click', () => {
+            showSection(2);
+        });
+
+        // اختيار الجنس
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+
+        // التحقق من صحة النموذج
+        function validateForm() {
+            const fullName = document.getElementById('full-name').value.trim();
+            const age = document.getElementById('age').value;
+            const gender = document.querySelector('.radio-option.selected');
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            formError.style.display = 'none';
+            formError.textContent = '';
+            
+            if (!fullName) {
+                showError('يرجى إدخال الاسم الكامل');
+                return false;
+            }
+            
+            if (!age || age < 18 || age > 65) {
+                showError('يرجى إدخال عمر صحيح (بين 18 و 65)');
+                return false;
+            }
+            
+            if (!gender) {
+                showError('يرجى اختيار الجنس');
+                return false;
+            }
+            
+            if (!phone || phone.length < 10) {
+                showError('يرجى إدخال رقم هاتف صحيح');
+                return false;
+            }
+            
+            if (!email || !isValidEmail(email)) {
+                showError('يرجى إدخال بريد إلكتروني صحيح');
+                return false;
+            }
+            
+            if (!password || password.length < 6) {
+                showError('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return false;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('كلمة المرور غير متطابقة');
+                return false;
+            }
+            
+            userData = {
+                qualification: selectedQualification,
+                job: selectedJob,
+                fullName: fullName,
+                age: age,
+                gender: gender.getAttribute('data-gender'),
+                phone: phone,
+                email: email
+            };
+            
+            return true;
+        }
+
+        // عرض رسالة الخطأ
+        function showError(message) {
+            formError.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            formError.style.display = 'block';
+        }
+
+        // التحقق من صحة البريد الإلكتروني
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // تقديم الطلب
+        submitApplicationBtn.addEventListener('click', () => {
+            if (validateForm()) {
+                displayApplicationSummary();
+                showSection(4);
+            }
+        });
+
+        // عرض ملخص الطلب
+        function displayApplicationSummary() {
+            applicationSummary.innerHTML = `
+                <div class="summary-item">
+                    <span class="summary-label">المؤهل التعليمي:</span>
+                    <span class="summary-value">${userData.qualification}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">الوظيفة المختارة:</span>
+                    <span class="summary-value">${userData.job}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">الاسم الكامل:</span>
+                    <span class="summary-value">${userData.fullName}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">العمر:</span>
+                    <span class="summary-value">${userData.age}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">الجنس:</span>
+                    <span class="summary-value">${userData.gender}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">رقم الموبايل:</span>
+                    <span class="summary-value">${userData.phone}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">البريد الإلكتروني:</span>
+                    <span class="summary-value">${userData.email}</span>
+                </div>
+            `;
+        }
+
+        // الرجوع إلى قسم النموذج
+        backToFormBtn.addEventListener('click', () => {
+            showSection(3);
+        });
+
+        // تأكيد وإرسال الطلب
+        confirmApplicationBtn.addEventListener('click', () => {
+            // هنا يمكن إضافة كود إرسال البيانات إلى الخادم
+            successAlert.style.display = 'block';
+            
+            // إعادة تعيين النموذج بعد 3 ثواني
+            setTimeout(() => {
+                resetApplication();
+                showSection(1);
+                successAlert.style.display = 'none';
+            }, 3000);
+        });
+
+        // إعادة تعيين التطبيق
+        function resetApplication() {
+            selectedQualification = "";
+            selectedJob = "";
+            userData = {};
+            
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+            document.getElementById('full-name').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirm-password').value = '';
+            
+            nextToJobsBtn.disabled = true;
+            nextToFormBtn.disabled = true;
+        }
+
+        // تهيئة التطبيق
+        updateProgressBar();
+    </script>
+</body>
+</html>
